@@ -19,6 +19,19 @@ store historical records, and analyze bus route reliability.
 - Python
 - Requests
 
+## Current Features
+
+- Retrieves real-time trip updates from London Transit.
+- Handles HTTP errors and connection failures.
+- Extracts trip IDs, route IDs, reported delays, and timestamps.
+- Checks the distribution of reported delay values.
+
+## Current Limitations
+
+Trip-level delay values currently report zero for all
+retrieved records. Stop-level arrival delays require
+further investigation.
+
 ## Project Status
 
 Currently in development.
