@@ -40,34 +40,46 @@ def extract_trips(data):
 
     return trips
 
+def extract_stop_delays(data):
+    records = []
+
+    for entity in data.get("entity", []):
+        trip_update = entity.get("trip_update")
+
+        if trip_update is None:
+            continue
+
+        trip = trip_update.get("trip") or {}
+
+        for stop in trip_update.get("stop_time_update") or []:
+            arrival = stop.get("arrival") or {}
+            delay = arrival.get("delay")
+
+            if delay is None:
+                continue
+
+            record = {
+                "trip_id": trip.get("trip_id"),
+                "route_id": trip.get("route_id"),
+                "start_date": trip.get("start_date"),
+                "stop_id": stop.get("stop_id"),
+                "stop_sequence": stop.get("stop_sequence"),
+                "delay": delay,
+                "timestamp": trip_update.get("timestamp")
+            }
+
+            records.append(record)
+
+    return records
+
 data = fetch_data(url)
 
 if data is not None:
-    trips = extract_trips(data)
+    records = extract_stop_delays(data)
 
-    print("Total trips:", len(trips))
+    print("Total stop records:", len(records))
 
-    late = 0
-    early = 0
-    zero = 0
-    missing = 0
-
-    for trip in trips:
-        delay = trip["delay"]
-
-        if delay is None:
-            missing += 1
-        elif delay > 0:
-            late += 1
-        elif delay < 0:
-            early += 1
-        else:
-            zero += 1
-
-    print("Positive delays:", late)
-    print("Negative delays:", early)
-    print("Zero delays:", zero)
-    print("Missing delay data:", missing)
-
+    for record in records[:10]:
+        print(record)
 else:
     print("No transit data available")

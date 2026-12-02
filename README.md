@@ -25,12 +25,16 @@ store historical records, and analyze bus route reliability.
 - Handles HTTP errors and connection failures.
 - Extracts trip IDs, route IDs, reported delays, and timestamps.
 - Checks the distribution of reported delay values.
+- Extracts stop-level arrival delays from real-time trip updates.
+- Associates delay records with routes, trips, stops, and timestamps.
+- Successfully processed over 29,000 stop-level records in a single request.
 
 ## Current Limitations
 
-Trip-level delay values currently report zero for all
-retrieved records. Stop-level arrival delays require
-further investigation.
+- Trip-level delay values were consistently zero during initial testing.
+- Stop-level delays are used instead because they contain more variation.
+- Reported arrival delays may represent predictions rather than actual arrivals.
+- Historical data storage has not yet been implemented.
 
 ## Project Status
 
