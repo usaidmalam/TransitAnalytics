@@ -1,4 +1,5 @@
 import requests
+from database import insert_records
 
 url = "http://gtfs.ltconline.ca/TripUpdate/TripUpdates.json"
 
@@ -72,14 +73,16 @@ def extract_stop_delays(data):
 
     return records
 
-data = fetch_data(url)
+if __name__ == "__main__":
+    data = fetch_data(url)
 
-if data is not None:
-    records = extract_stop_delays(data)
+    if data is not None:
+        records = extract_stop_delays(data)
 
-    print("Total stop records:", len(records))
+        print("Total stop records:", len(records))
 
-    for record in records[:10]:
-        print(record)
-else:
-    print("No transit data available")
+        inserted = insert_records(records)
+
+        print("Records inserted:", inserted)
+    else:
+        print("No transit data available")

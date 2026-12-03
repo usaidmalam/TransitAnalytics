@@ -15,6 +15,45 @@ def get_connection():
     )
 
 
+def insert_records(records):
+    query = """
+        INSERT INTO stop_delays (
+            trip_id, route_id, start_date,
+            stop_id, stop_sequence, delay, timestamp
+        )
+        VALUES (%s, %s, %s, %s, %s, %s, %s)
+        ON CONFLICT (
+            trip_id, start_date, stop_sequence, timestamp
+        ) DO NOTHING;
+    """
+
+    values = []
+
+    for record in records:
+        if any(record.get(key) is None for key in (
+            "trip_id", "route_id", "start_date",
+            "stop_sequence", "delay", "timestamp"
+        )):
+            continue
+
+        values.append((
+            record["trip_id"],
+            record["route_id"],
+            record["start_date"],
+            record["stop_id"],
+            record["stop_sequence"],
+            record["delay"],
+            record["timestamp"]
+        ))
+
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+            cursor.executemany(query, values)
+            inserted = cursor.rowcount
+
+    return inserted
+
+
 if __name__ == "__main__":
     try:
         with get_connection() as conn:
