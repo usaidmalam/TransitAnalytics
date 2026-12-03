@@ -58,9 +58,23 @@ is using the dashboard.
 
 ## Results
 
-- Processed over 29,000 stop-level records in a single request.
-- Stored over 30,000 transit updates during initial testing.
-- Collected data across 24 bus routes.
+As of December 3, 2026:
+
+- Stored over 134,000 stop-level transit updates.
+- Tracked 35 bus routes and 1,330 distinct trip IDs.
+- Processed over 29,000 records in a single API request.
+- Database storage of approximately 24 MB, including indexes.
+
+### Database Performance
+
+Local benchmarks using PostgreSQL's `EXPLAIN ANALYZE`:
+
+| Query | Execution Time |
+|---|---:|
+| Indexed route lookup | 1.262 ms |
+| Full route aggregation | 35.744 ms |
+
+Benchmarks were performed on approximately 134,000 records.
 
 ## Technical Challenges
 
