@@ -2,6 +2,10 @@
 
 [![Tests](https://github.com/usaidmalam/TransitAnalytics/actions/workflows/tests.yml/badge.svg)](https://github.com/usaidmalam/TransitAnalytics/actions/workflows/tests.yml)
 
+**Live Demo:** [TransitAnalytics](https://transitanalytics.onrender.com)
+
+**API Documentation:** [Swagger UI](https://transitanalytics.onrender.com/docs)
+
 A full-stack transit analytics platform that tracks and analyzes
 reported bus delays in London, Ontario using real-time London
 Transit data.
@@ -143,6 +147,17 @@ API documentation: http://127.0.0.1:8000/docs
 
 Tests cover data extraction, missing values, HTTP failures,
 API responses, and parameter validation.
+
+## Deployment
+
+The application is hosted on Render with a cloud PostgreSQL
+database provided by Neon.
+
+The dashboard is publicly accessible, while data collection
+runs independently through the Python ETL pipeline.
+
+The free hosting instance may take longer to respond
+after periods of inactivity.
 
 ## Limitations
 
