@@ -14,6 +14,10 @@ automatically collects stop-level transit updates, stores them
 in PostgreSQL, and displays route statistics through an
 interactive dashboard.
 
+## Dashboard
+
+![TransitAnalytics Dashboard](screenshots/dashboard.png)
+
 ## Features
 
 - Automated transit data collection every five minutes
