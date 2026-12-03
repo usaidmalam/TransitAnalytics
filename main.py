@@ -1,6 +1,9 @@
 from fastapi import FastAPI, HTTPException, Query
 from psycopg.rows import dict_row
 from database import get_connection
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 
 app = FastAPI(
     title="TransitAnalytics API",
@@ -8,6 +11,13 @@ app = FastAPI(
     version="1.0.0"
 )
 
+BASE_DIR = Path(__file__).resolve().parent
+
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "static"),
+    name="static"
+)
 
 def run_query(query, params=None):
     with get_connection() as conn:
@@ -18,7 +28,7 @@ def run_query(query, params=None):
 
 @app.get("/")
 def home():
-    return {"message": "TransitAnalytics API is running"}
+    return FileResponse(BASE_DIR / "static" / "index.html")
 
 
 @app.get("/api/summary")
