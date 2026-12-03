@@ -1,5 +1,7 @@
 # TransitAnalytics
 
+[![Tests](https://github.com/usaidmalam/TransitAnalytics/actions/workflows/tests.yml/badge.svg)](https://github.com/usaidmalam/TransitAnalytics/actions/workflows/tests.yml)
+
 A full-stack transit analytics platform that tracks and analyzes
 reported bus delays in London, Ontario using real-time London
 Transit data.
@@ -33,6 +35,8 @@ interactive dashboard.
 **Testing:** Pytest, HTTPX
 
 **Version Control:** Git, GitHub
+
+**CI:** GitHub Actions
 
 ## Architecture
 
