@@ -31,6 +31,10 @@ store historical records, and analyze bus route reliability.
 - Automated ETL pipeline for collecting historical transit data.
 - PostgreSQL storage with duplicate prevention.
 - Configurable collection intervals and error logging.
+- REST API built with FastAPI.
+- Route-level delay statistics and historical analytics.
+- Parameterized SQL queries for database access.
+- Automatically generated interactive API documentation.
 
 ## Current Limitations
 
