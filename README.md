@@ -28,6 +28,9 @@ store historical records, and analyze bus route reliability.
 - Extracts stop-level arrival delays from real-time trip updates.
 - Associates delay records with routes, trips, stops, and timestamps.
 - Successfully processed over 29,000 stop-level records in a single request.
+- Automated ETL pipeline for collecting historical transit data.
+- PostgreSQL storage with duplicate prevention.
+- Configurable collection intervals and error logging.
 
 ## Current Limitations
 
