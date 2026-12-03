@@ -2,7 +2,9 @@ let routeData = [];
 let routeChart = null;
 let historyChart = null;
 
-// Retrieve data from the backend API
+const MIN_RECORDS = 100;
+
+// Retrieve data from the backend
 async function fetchData(endpoint) {
     const response = await fetch(endpoint);
 
@@ -13,7 +15,7 @@ async function fetchData(endpoint) {
     return await response.json();
 }
 
-// Format delay values in minutes
+// Format delays in minutes
 function formatDelay(value) {
     if (value === null || value === undefined) {
         return "N/A";
@@ -22,7 +24,7 @@ function formatDelay(value) {
     return Number(value).toFixed(2) + " min";
 }
 
-// Load the overview statistics
+// Load overview statistics
 async function loadSummary() {
     const data = await fetchData("/api/summary");
 
@@ -41,7 +43,7 @@ async function loadSummary() {
             : "N/A";
 }
 
-// Display route statistics in the table
+// Display and filter route statistics
 function renderTable(search = "") {
     const table = document.getElementById("route-table");
 
@@ -96,10 +98,25 @@ async function loadRoutes() {
         document.getElementById("route-search").value
     );
 
-    const topRoutes = routeData.slice(0, 10);
+    // Exclude routes with too few recorded updates
+    const topRoutes = routeData
+        .filter(route =>
+            Number(route.total_records) >= MIN_RECORDS
+        )
+        .slice(0, 10);
 
     if (routeChart) {
         routeChart.destroy();
+    }
+
+    document.getElementById("route-chart-empty").hidden =
+        topRoutes.length !== 0;
+
+    document.getElementById("route-chart").hidden =
+        topRoutes.length === 0;
+
+    if (topRoutes.length === 0) {
+        return;
     }
 
     routeChart = new Chart(
@@ -121,7 +138,12 @@ async function loadRoutes() {
             },
             options: {
                 responsive: true,
-                maintainAspectRatio: false
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
             }
         }
     );
@@ -167,7 +189,7 @@ async function loadHistory() {
     );
 }
 
-// Update the connection status
+// Update connection status
 function setStatus(message, color) {
     const status = document.getElementById("status");
 
@@ -175,7 +197,7 @@ function setStatus(message, color) {
     status.style.backgroundColor = color;
 }
 
-// Refresh all dashboard data
+// Refresh dashboard data
 async function refreshDashboard() {
     try {
         await Promise.all([
@@ -208,8 +230,6 @@ document.getElementById("history-hours")
         });
     });
 
-// Load dashboard when the page opens
 refreshDashboard();
 
-// Refresh the dashboard every minute
 setInterval(refreshDashboard, 60000);

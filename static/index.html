@@ -111,7 +111,16 @@
                 <h2>Top 10 Routes by Average Delay</h2>
             </div>
 
+            <p class="chart-note">
+                Only routes with at least 100 recorded
+                updates are included in this comparison.
+            </p>
+
             <div class="chart-container">
+                <p id="route-chart-empty" hidden>
+                    Not enough recorded updates to compare routes.
+                </p>
+
                 <canvas id="route-chart"></canvas>
             </div>
 
@@ -164,6 +173,13 @@
                 than verified actual arrivals. They should not
                 be interpreted as official on-time performance.
             </p>
+
+            <p>
+                Route comparisons require at least 100 stored
+                updates to reduce the influence of small
+                sample sizes. These updates may include
+                repeated predictions for the same arrival.
+            </p>
         </section>
 
     </main>
@@ -180,6 +196,7 @@
 
             <div>
                 <h3>Resources</h3>
+
                 <a href="https://www.londontransit.ca/open-data/">
                     London Transit Open Data
                 </a>
